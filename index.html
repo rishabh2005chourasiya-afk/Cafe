@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CafeAura 2030 – AI-curated coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading animation -->
+<div id="loader"><div class="loader-cup">☕</div><p>Brewing CafeAura…</p></div>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <a href="#" class="logo" data-go="home">Cafe<b>Aura</b></a>
+  <nav class="cats" id="catNav"></nav>
+  <div class="nav-tools">
+    <input id="search" type="search" placeholder="Search coffee, tea, bakery…" aria-label="Search products">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    <button class="icon-btn" id="ordersBtn" aria-label="My orders">🧾</button>
+    <button class="icon-btn" id="wishBtn" aria-label="Wishlist">♡<span class="badge" id="wishCount">0</span></button>
+    <button class="icon-btn" id="cartBtn" aria-label="Open cart">🛍<span class="badge" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="view-shop">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag">New harvest · Single-origin</p>
+      <h1>Aura Reserve.<br>Roasted slow, <span>delivered fresh.</span></h1>
+      <p class="lead">Small-batch Coorg Arabica with notes of dark chocolate and orange peel. Flat 20% off your first bag.</p>
+      <div class="hero-cta">
+        <button class="btn magnetic" id="heroShop">Shop Now</button>
+        <button class="btn ghost magnetic" id="heroView">View product</button>
+      </div>
+      <p class="price-line"><b>₹799</b> <s>₹999</s> · 250g whole beans</p>
+    </div>
+    <div class="hero-img">
+      <div class="ring"></div>
+      <img id="heroImg" class="float" alt="Aura Reserve coffee beans">
+    </div>
+  </section>
+
+  <!-- Curated rows -->
+  <section class="row reveal"><h2>Trending now</h2><div class="grid" id="g-trending"></div></section>
+  <section class="row reveal"><h2>Best sellers</h2><div class="grid" id="g-best"></div></section>
+  <section class="row reveal"><h2>New arrivals</h2><div class="grid" id="g-new"></div></section>
+  <section class="row offers reveal"><h2>Special offers</h2><div class="grid" id="g-offer"></div></section>
+
+  <!-- Full catalogue with filters -->
+  <section class="row catalogue" id="catalogue">
+    <div class="cat-head">
+      <h2 id="catTitle">All products</h2>
+      <div class="controls">
+        <div class="chips" id="chips"></div>
+        <select id="sort" aria-label="Sort products">
+          <option value="pop">Most popular</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="rating">Top rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="g-all"></div>
+    <p class="empty" id="empty" hidden>No products match. Try another search or category.</p>
+  </section>
+
+  <footer class="foot">
+    <b>CafeAura</b>
+    <span>Free shipping above ₹999 · 7-day easy returns · Secure demo checkout</span>
+    <small>© 2026 CafeAura. Demo store – no real payments.</small>
+  </footer>
+</main>
+
+<!-- CHECKOUT -->
+<section id="view-checkout" class="page" hidden>
+  <button class="back" data-go="home">← Continue shopping</button>
+  <h2>Checkout</h2>
+  <div class="co-wrap">
+    <form id="coForm" class="co-form">
+      <input required name="name" placeholder="Full name">
+      <input required type="email" name="email" placeholder="Email">
+      <input required name="phone" pattern="[0-9]{10}" placeholder="10-digit phone">
+      <input required name="addr" placeholder="Address">
+      <div class="two"><input required name="city" placeholder="City"><input required name="pin" pattern="[0-9]{6}" placeholder="PIN code"></div>
+      <select name="pay"><option>Cash on delivery</option><option>UPI (demo)</option><option>Card (demo)</option></select>
+      <button class="btn magnetic" type="submit">Place order</button>
+    </form>
+    <aside class="co-sum" id="coSum"></aside>
+  </div>
+</section>
+
+<!-- CONFIRMATION -->
+<section id="view-done" class="page done" hidden>
+  <div class="tick">✓</div>
+  <h2>Order confirmed</h2>
+  <p id="doneMsg"></p>
+  <button class="btn magnetic" data-go="home">Back to shop</button>
+</section>
+
+<!-- FULL PRODUCT PAGE (filled by JS) -->
+<section id="view-product" class="page" hidden></section>
+
+<!-- ORDER HISTORY (filled by JS) -->
+<section id="view-orders" class="page" hidden></section>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3 id="drawerTitle">Your cart</h3><button class="icon-btn" id="closeDrawer" aria-label="Close">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- QUICK VIEW / PRODUCT DETAIL MODAL -->
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-box" id="modalBox"></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
